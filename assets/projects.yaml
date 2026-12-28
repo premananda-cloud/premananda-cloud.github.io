@@ -33,7 +33,7 @@ areas:
     status: completed
     repositories:
     - name: fn-detector
-      url: https://github.com/premananda-cloud/fn_detector.git
+      url: https://github.com/premananda-cloud/fn_detector
   - id: minal
     title: Minal
     start: 2026-07-27
@@ -41,7 +41,7 @@ areas:
     status: ongoing
     repositories:
     - name: Minal
-      url: https://github.com/premananda-cloud/Minal.git
+      url: https://github.com/premananda-cloud/Minal
   - id: seva-mitra
     title: Seva-mitra
     start: 2026-03-24
@@ -49,7 +49,7 @@ areas:
     status: completed
     repositories:
     - name: seva-mitra
-      url: https://github.com/premananda-cloud/seva_mitra.git
+      url: https://github.com/premananda-cloud/seva_mitra
 - id: cryptography
   label: Cryptography
   projects:
@@ -120,4 +120,4 @@ areas:
     status: completed
     repositories:
     - name: BetaDecaySimulation
-      url: https://github.com/premananda-cloud/BetaDecaySimulation.git
+      url: https://github.com/premananda-cloud/BetaDecaySimulation
