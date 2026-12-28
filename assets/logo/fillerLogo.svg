@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="2000"
+   height="2000"
+   viewBox="0 0 529.16663 529.16668"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <rect
+       x="5942.7832"
+       y="4478.6191"
+       width="1294.5179"
+       height="406.34964"
+       id="rect6" />
+  </defs>
+  <g
+     id="layer1">
+    <path
+       id="rect7"
+       style="opacity:0.8;fill:#f7f7f5;fill-opacity:1;stroke-width:0.4;stroke-linecap:square;stroke-linejoin:bevel;stroke-miterlimit:4.1;paint-order:fill markers stroke"
+       d="M -9.0000593e-8,-3.8000006e-6 V 529.16666 H 529.16666 V -3.8000006e-6 Z" />
+    <text
+       xml:space="preserve"
+       transform="matrix(1.2534569,0,0,1.2559141,-7347.5979,-5605.9648)"
+       id="text5"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:151.181px;line-height:2.7;font-family:Gloock;-inkscape-font-specification:Gloock;text-align:start;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect6);display:inline;opacity:0.8;mix-blend-mode:normal;fill:#141414;fill-opacity:1;stroke-width:0.318845;stroke-linecap:square;stroke-linejoin:bevel;stroke-miterlimit:4.1;stroke-dasharray:none;paint-order:fill markers stroke"><tspan
+         x="5942.7832"
+         y="4729.9576"
+         id="tspan1">M P</tspan></text>
+    <circle
+       style="opacity:0.8;fill:none;fill-opacity:1;stroke:#a63a2b;stroke-width:3.90578;stroke-linecap:square;stroke-linejoin:bevel;stroke-miterlimit:4.1;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="path7"
+       cx="264.58331"
+       cy="264.58331"
+       r="250.72948" />
+  </g>
+</svg>
