@@ -13,13 +13,16 @@
   {% if project_css %}<link rel="stylesheet" href="{{ project_css }}">{% endif %}
 </head>
 <body>
-  <nav>
-    <a href="/">{{ site_name }}</a>
-    <a href="/projects/">Projects</a>
-    <a href="/skills/">Skills</a>
-    {% if has_certifications %}<a href="/certifications/">Certifications</a>{% endif %}
-  </nav>
-  <main>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site">
+    <a class="brand" href="/">{% if has_logo %}<img src="/img/logo/logo.svg" alt="" width="36" height="36">{% endif %}<span>{{ site_name }}</span></a>
+    <nav aria-label="Main">
+      <a href="/projects/">Projects</a>
+      <a href="/skills/">Skills</a>
+      {% if has_certifications %}<a href="/certifications/">Certifications</a>{% endif %}
+    </nav>
+  </header>
+  <main id="content">
     {% block content %}{% endblock %}
   </main>
 </body>
