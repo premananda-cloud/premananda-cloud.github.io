@@ -1,22 +1,15 @@
-# Projects Portfolio: Docs
+# Portfolio
 
-Documents the project data model and the tooling that maintains it.
-
-| File | Purpose |
-|------|---------|
-| [`yaml-structure.md`](./yaml-structure.md) | Schema reference for `assets/projects.yaml` |
-| [`cli.md`](./cli.md) | Reference for `scripts/add_project.py` |
-
-## How it fits together
-
-- `assets/projects.yaml` is the single source of truth, grouped by area.
-- `scripts/add_project.py` appends projects to it safely (no duplicate ids,
-  consistent `status`/`end`).
-- `index.html`, `index.css` and `main.py` render the portfolio from the YAML.
-
-## Quick start
+The source of my portfolio site, with a local manager that builds and publishes it.
 
 ```bash
-./scripts/add_project.py --list   # show everything, no writes
-./scripts/add_project.py          # add a project interactively
+./scripts/start.sh        # or: uv run python manager/app.py
+uv run python -m pytest   # tests
 ```
+
+| Document | Covers |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | how the parts fit and how data flows |
+| [Manager](docs/manager/README.md) | using the manager day to day |
+| [Design requirements](docs/design/REQUIREMENTS.md) | what the public site should be |
+| [Manager plan](docs/manager/PLAN.md) | the original phase plan, kept as a record |
