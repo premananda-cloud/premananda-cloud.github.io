@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set site_name = settings.get('name') or 'Portfolio' %}
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  {% if settings.get('descriptor') %}
+  <meta name="description" content="{{ settings.get('descriptor') }}">
+  {% endif %}
+  {% if has_logo %}<link rel="icon" href="/img/logo/logo.svg">{% endif %}
+  <link rel="stylesheet" href="/css/base.css">
+  {% if project_css %}<link rel="stylesheet" href="{{ project_css }}">{% endif %}
+</head>
+<body>
+  <nav>
+    <a href="/">{{ site_name }}</a>
+    <a href="/projects/">Projects</a>
+    <a href="/skills/">Skills</a>
+    {% if has_certifications %}<a href="/certifications/">Certifications</a>{% endif %}
+  </nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

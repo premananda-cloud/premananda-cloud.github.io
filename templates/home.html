@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros.html" import entry %}
+{% block content %}
+<h1>{{ settings.get('name') or 'Portfolio' }}</h1>
+{% if settings.get('descriptor') %}<p>{{ settings.get('descriptor') }}</p>{% endif %}
+{% if settings.get('story') %}
+<section>
+  <h2>Story</h2>
+  <p class="story">{{ settings.get('story') }}</p>
+</section>
+{% endif %}
+{% if featured %}
+<section>
+  <h2>Highlights</h2>
+  {% for project in featured %}{{ entry(project) }}{% endfor %}
+</section>
+{% endif %}
+{% if skills %}
+<section>
+  <h2>Main skills</h2>
+  <ul>
+    {% for skill in skills %}<li>{{ skill.name }}</li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% if settings.get('email') %}
+<p><a href="mailto:{{ settings.get('email') }}">{{ settings.get('email') }}</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,215 @@
+version: 1
+settings: {}
+skills: []
+certifications: []
+projects:
+- slug: bert-spst
+  title: BERT SPST
+  summary: ''
+  body: ''
+  area: AI / ML
+  role: ''
+  status: completed
+  start: '2026-01-05'
+  end: '2026-03-31'
+  featured: false
+  has_page: false
+  visible: true
+  sort_order: 0
+  links:
+  - label: BERT training via SPST
+    url: https://github.com/premananda-cloud/Bert_training_via_SPST
+  - label: BERT SPST paper
+    url: https://github.com/premananda-cloud/BERT_SPST_Paper
+  skills: []
+- slug: agere
+  title: AGERE
+  summary: ''
+  body: ''
+  area: AI / ML
+  role: ''
+  status: ongoing
+  start: '2026-08-25'
+  end: null
+  featured: false
+  has_page: false
+  visible: true
+  sort_order: 1
+  links:
+  - label: AGERE
+    url: https://github.com/premananda-cloud/AGERE
+  - label: AGERE training
+    url: https://github.com/premananda-cloud/AGERE_training
+  - label: AGERE sims
+    url: https://github.com/premananda-cloud/AGERE_sims
+  skills: []
+- slug: fn-detector
+  title: fn-detector
+  summary: ''
+  body: ''
+  area: AI / ML
+  role: ''
+  status: completed
+  start: '2026-01-26'
+  end: '2026-05-06'
+  featured: false
+  has_page: false
+  visible: true
+  sort_order: 2
+  links:
+  - label: fn-detector
+    url: https://github.com/premananda-cloud/fn_detector
+  skills: []
+- slug: minal
+  title: Minal
+  summary: ''
+  body: ''
+  area: AI / ML
+  role: ''
+  status: ongoing
+  start: '2026-07-27'
+  end: null
+  featured: false
+  has_page: false
+  visible: true
+  sort_order: 3
+  links:
+  - label: Minal
+    url: https://github.com/premananda-cloud/Minal
+  skills: []
+- slug: seva-mitra
+  title: Seva-mitra
+  summary: ''
+  body: ''
+  area: AI / ML
+  role: ''
+  status: completed
+  start: '2026-03-24'
+  end: '2026-03-31'
+  featured: false
+  has_page: false
+  visible: true
+  sort_order: 4
+  links:
+  - label: seva-mitra
+    url: https://github.com/premananda-cloud/seva_mitra
+  skills: []
+- slug: cypheraegis
+  title: CypherAegis
+  summary: ''
+  body: ''
+  area: Cryptography
+  role: ''
+  status: completed
+  start: '2026-04-02'
+  end: '2026-04-02'
+  featured: false
+  has_page: false
+  visible: true
+  sort_order: 5
+  links:
+  - label: CypherAegis
+    url: https://github.com/premananda-cloud/CypherAegis
+  skills: []
+- slug: medledger
+  title: MedLedger
+  summary: ''
+  body: ''
+  area: Cryptography
+  role: ''
+  status: completed
+  start: '2026-06-18'
+  end: '2026-07-15'
+  featured: false
+  has_page: false
+  visible: true
+  sort_order: 6
+  links:
+  - label: MedLedger
+    url: https://github.com/premananda-cloud/MedLedger
+  skills: []
+- slug: envoix
+  title: EnvoiX
+  summary: ''
+  body: ''
+  area: Cryptography
+  role: ''
+  status: paused
+  start: '2026-06-29'
+  end: null
+  featured: false
+  has_page: false
+  visible: true
+  sort_order: 7
+  links:
+  - label: EnvoiX
+    url: https://github.com/Athelis-Systems/Envoi_X
+  skills: []
+- slug: campuswari
+  title: CampusWari
+  summary: ''
+  body: ''
+  area: Production Applications
+  role: ''
+  status: ongoing
+  start: '2026-10-18'
+  end: null
+  featured: false
+  has_page: false
+  visible: true
+  sort_order: 8
+  links:
+  - label: CampusWari
+    url: https://github.com/Stoic-Monkie/CampusWari
+  skills: []
+- slug: vin
+  title: vin
+  summary: ''
+  body: ''
+  area: Utilities
+  role: ''
+  status: ongoing
+  start: '2026-11-05'
+  end: null
+  featured: false
+  has_page: false
+  visible: true
+  sort_order: 9
+  links:
+  - label: vin
+    url: https://github.com/premananda-cloud/vin
+  skills: []
+- slug: price-latency
+  title: Price Latency
+  summary: ''
+  body: ''
+  area: Econometrics
+  role: ''
+  status: completed
+  start: '2026-07-30'
+  end: '2026-09-25'
+  featured: false
+  has_page: false
+  visible: true
+  sort_order: 10
+  links:
+  - label: price-latency
+    url: https://github.com/premananda-cloud/price_latency
+  skills: []
+- slug: beta-decay-detection
+  title: Beta Decay Detection
+  summary: ''
+  body: ''
+  area: Physics Simulation
+  role: ''
+  status: completed
+  start: '2026-01-21'
+  end: '2026-01-22'
+  featured: false
+  has_page: false
+  visible: true
+  sort_order: 11
+  links:
+  - label: BetaDecaySimulation
+    url: https://github.com/premananda-cloud/BetaDecaySimulation
+  skills: []

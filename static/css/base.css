@@ -1,0 +1,6 @@
+/* Deliberately plain: readable until the design phase replaces it. */
+body { max-width: 42rem; margin: 0 auto; padding: 1.5rem; font: 1.05rem/1.6 system-ui, sans-serif; color: #141414; background: #f7f7f5; }
+a { color: inherit; }
+nav { display: flex; flex-wrap: wrap; gap: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid #c9c9c5; }
+.story { white-space: pre-line; }
+.meta { color: #55585c; }

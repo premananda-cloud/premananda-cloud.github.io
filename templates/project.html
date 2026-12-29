@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "macros.html" import links %}
+{% block title %}{{ project.title }} · {{ super() }}{% endblock %}
+{% block content %}
+<h1>{{ project.title }}</h1>
+<p class="meta">{{ project.status|capitalize }}{% if project.role %} · {{ project.role }}{% endif %} · {{ project.start }} to {{ project.end or 'present' }}</p>
+{% if project.summary %}<p>{{ project.summary }}</p>{% endif %}
+{% for paragraph in paragraphs %}
+<p>{{ paragraph }}</p>
+{% endfor %}
+{% if project.skills %}<p>Skills: {{ project.skills|join(', ') }}</p>{% endif %}
+{{ links(project) }}
+{% endblock %}

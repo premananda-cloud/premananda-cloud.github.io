@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "macros.html" import entry %}
+{% block title %}Projects · {{ super() }}{% endblock %}
+{% block content %}
+<h1>Projects</h1>
+{% for area, items in areas.items() %}
+<section>
+  <h2>{{ area }}</h2>
+  {% for project in items %}{{ entry(project) }}{% endfor %}
+</section>
+{% else %}
+<p>No projects yet.</p>
+{% endfor %}
+{% endblock %}

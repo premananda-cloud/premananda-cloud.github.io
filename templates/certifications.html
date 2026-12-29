@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Certifications · {{ super() }}{% endblock %}
+{% block content %}
+<h1>Certifications</h1>
+<ul>
+  {% for c in certifications %}
+  <li>
+    {% if c.url and c.url.startswith(('https://', 'http://')) %}<a href="{{ c.url }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}
+    {% if c.issuer %}, {{ c.issuer }}{% endif %}{% if c.date %} ({{ c.date }}){% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

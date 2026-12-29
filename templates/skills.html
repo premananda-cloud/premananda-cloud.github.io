@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Skills · {{ super() }}{% endblock %}
+{% block content %}
+<h1>Skills</h1>
+{% for group, skills in groups.items() %}
+<section>
+  <h2>{{ group }}</h2>
+  <ul>
+    {% for skill in skills %}
+    <li>{{ skill.name }}{% if skill.projects %}: {% for p in skill.projects %}<a href="/projects/{% if p.has_page %}{{ p.slug }}/{% endif %}">{{ p.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+<p>No skills added yet.</p>
+{% endfor %}
+{% endblock %}

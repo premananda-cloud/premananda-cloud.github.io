@@ -1,0 +1,21 @@
+{% macro links(project) %}
+{% if project.links %}
+<ul>
+  {% for link in project.links %}
+  <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endmacro %}
+
+{% macro entry(project, level=3) %}
+<article>
+  <h{{ level }}>
+    {% if project.has_page %}<a href="/projects/{{ project.slug }}/">{{ project.title }}</a>
+    {% else %}{{ project.title }}{% endif %}
+  </h{{ level }}>
+  <p class="meta">{{ project.status|capitalize }}{% if project.role %} · {{ project.role }}{% endif %}</p>
+  {% if project.summary %}<p>{{ project.summary }}</p>{% endif %}
+  {{ links(project) }}
+</article>
+{% endmacro %}
