@@ -1,10 +1,10 @@
-"""Entry point. The web interface arrives in phase 3."""
+"""Entry point. With no command it starts the web manager."""
 
 import argparse
 import sys
 from pathlib import Path
 
-from src import build, db, export
+from src import build, db, export, web
 
 ROOT = Path(__file__).resolve().parent.parent
 DATABASE = ROOT / "data" / "portfolio.db"
@@ -15,11 +15,17 @@ OLD_YAML = ROOT / "assets" / "projects.yaml"
 def main():
     parser = argparse.ArgumentParser(description="Portfolio manager")
     parser.add_argument(
-        "command", choices=["import-old", "export", "restore", "build"],
-        help="import-old: load assets/projects.yaml once; export: write "
+        "command", nargs="?", default="serve",
+        choices=["serve", "import-old", "export", "restore", "build"],
+        help="serve (default): open the web manager; import-old: load assets/projects.yaml once; export: write "
              "data/portfolio.yaml; restore: rebuild an empty database from it; "
              "build: generate site/")
     command = parser.parse_args().command
+
+    if command == "serve":
+        print("Manager running at http://127.0.0.1:5000  (Ctrl+C stops it)")
+        web.create_app(DATABASE, ROOT).run(host="127.0.0.1", port=5000, debug=False)
+        return
 
     try:
         with db.session(DATABASE) as conn:

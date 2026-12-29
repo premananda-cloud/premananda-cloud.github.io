@@ -191,3 +191,18 @@ def delete_project(conn, slug):
     with conn:
         if conn.execute("DELETE FROM projects WHERE slug = ?", (slug,)).rowcount == 0:
             raise KeyError(slug)
+
+
+def move_project(conn, slug, step):
+    """Move a project one place up (step -1) or down (step 1) in the list."""
+    slugs = [p["slug"] for p in list_projects(conn)]
+    if slug not in slugs:
+        raise KeyError(slug)
+    old = slugs.index(slug)
+    new = max(0, min(len(slugs) - 1, old + step))
+    slugs.insert(new, slugs.pop(old))
+    with conn:
+        conn.executemany(
+            "UPDATE projects SET sort_order = ? WHERE slug = ?",
+            [(position, name) for position, name in enumerate(slugs)],
+        )
