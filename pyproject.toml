@@ -7,3 +7,12 @@ requires-python = ">=3.14"
 dependencies = [
     "pyyaml>=6.0.3",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["manager/tests"]
+pythonpath = ["manager"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
