@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Certifications</h1>
+<ul class="list">
+  {% for cert in certifications %}
+  <li>
+    <span class="name">
+      <a href="{{ url_for('certifications', cert_id=cert.id) }}">{{ cert.title }}</a>
+      <span class="quiet">{{ cert.issuer }} {{ cert.date or '' }}</span>
+    </span>
+    <a href="{{ url_for('delete_certification', cert_id=cert.id) }}">Delete</a>
+  </li>
+  {% else %}
+  <li>None yet. The public page appears once you add one.</li>
+  {% endfor %}
+</ul>
+
+<h2>{{ 'Edit certification' if cert_id else 'Add certification' }}</h2>
+{% include "errors.html" %}
+<form method="post">
+  <input type="hidden" name="token" value="{{ token() }}">
+  <label for="title">Title</label>
+  <input id="title" name="title" value="{{ c.title }}" required>
+  <label for="issuer">Issuer</label>
+  <input id="issuer" name="issuer" value="{{ c.issuer }}">
+  <label for="date">Date</label>
+  <input id="date" name="date" type="date" value="{{ c.date or '' }}">
+  <label for="url">Link to the certificate</label>
+  <input id="url" name="url" value="{{ c.url }}">
+  <button class="main">Save</button>
+  {% if cert_id %}<a href="{{ url_for('certifications') }}">Cancel</a>{% endif %}
+</form>
+{% endblock %}

@@ -4,7 +4,8 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-from .validate import ValidationError, check_project
+from .validate import (ValidationError, check_certification, check_project,
+                       check_settings, check_skill)
 
 SCHEMA_VERSION = 1
 
@@ -108,12 +109,25 @@ def _write_children(conn, project_id, p):
         [(project_id, link["label"], link["url"], i) for i, link in enumerate(p["links"])],
     )
     conn.execute("DELETE FROM project_skills WHERE project_id = ?", (project_id,))
-    for name in dict.fromkeys(p["skills"]):
-        conn.execute("INSERT OR IGNORE INTO skills (name) VALUES (?)", (name,))
-        conn.execute(
-            "INSERT INTO project_skills SELECT ?, id FROM skills WHERE name = ?",
-            (project_id, name),
-        )
+    for name in p["skills"]:
+        skill_id = _find_skill(conn, name)  # "python" reuses "Python"
+        if skill_id is None:
+            skill_id = conn.execute(
+                "INSERT INTO skills (name, sort_order) VALUES (?, ?)",
+                (name, _next_skill_order(conn))).lastrowid
+        conn.execute("INSERT OR IGNORE INTO project_skills VALUES (?, ?)",
+                     (project_id, skill_id))
+
+
+def _find_skill(conn, name):
+    for row in conn.execute("SELECT id, name FROM skills"):
+        if row["name"].casefold() == name.casefold():
+            return row["id"]
+    return None
+
+
+def _next_skill_order(conn):
+    return conn.execute("SELECT COALESCE(MAX(sort_order), -1) + 1 FROM skills").fetchone()[0]
 
 
 def _check_slug_free(conn, slug, ignore_id=None):
@@ -206,3 +220,104 @@ def move_project(conn, slug, step):
             "UPDATE projects SET sort_order = ? WHERE slug = ?",
             [(position, name) for position, name in enumerate(slugs)],
         )
+
+
+# --- skills -----------------------------------------------------------------
+
+def list_skills(conn):
+    skills = []
+    for row in conn.execute("SELECT * FROM skills ORDER BY sort_order, name"):
+        used_in = conn.execute(
+            "SELECT slug FROM projects JOIN project_skills ON project_id = projects.id "
+            "WHERE skill_id = ?", (row["id"],))
+        skills.append({**dict(row), "featured": bool(row["featured"]),
+                       "projects": [r["slug"] for r in used_in]})
+    return skills
+
+
+def save_skill(conn, data, skill_id=None):
+    """Add a skill, or change the one with skill_id. `projects` is a list of slugs."""
+    name = (data.get("name") or "").strip()
+    check_skill({"name": name})
+    if _find_skill(conn, name) not in (None, skill_id):
+        raise ValidationError([f"there is already a skill called {name!r}"])
+    values = (name, (data.get("group") or "").strip(), bool(data.get("featured")))
+    with conn:
+        if skill_id is None:
+            skill_id = conn.execute(
+                'INSERT INTO skills (name, "group", featured, sort_order) VALUES (?, ?, ?, ?)',
+                (*values, _next_skill_order(conn))).lastrowid
+        else:
+            conn.execute('UPDATE skills SET name = ?, "group" = ?, featured = ? WHERE id = ?',
+                         (*values, skill_id))
+        conn.execute("DELETE FROM project_skills WHERE skill_id = ?", (skill_id,))
+        for slug in data.get("projects") or []:
+            conn.execute(
+                "INSERT INTO project_skills SELECT id, ? FROM projects WHERE slug = ?",
+                (skill_id, slug))
+    return skill_id
+
+
+def move_skill(conn, skill_id, step):
+    ids = [skill["id"] for skill in list_skills(conn)]
+    old = ids.index(skill_id)
+    ids.insert(max(0, min(len(ids) - 1, old + step)), ids.pop(old))
+    with conn:
+        conn.executemany("UPDATE skills SET sort_order = ? WHERE id = ?",
+                         list(enumerate(ids)))
+
+
+def delete_skill(conn, skill_id):
+    with conn:
+        conn.execute("DELETE FROM skills WHERE id = ?", (skill_id,))
+
+
+# --- certifications ---------------------------------------------------------
+
+CERT_FIELDS = ("title", "issuer", "date", "url")
+
+
+def list_certifications(conn):
+    return [dict(r) for r in conn.execute(
+        "SELECT * FROM certifications ORDER BY date DESC, title")]
+
+
+def save_certification(conn, data, cert_id=None):
+    cert = {name: (data.get(name) or "").strip() for name in CERT_FIELDS}
+    check_certification(cert)
+    cert["date"] = cert["date"] or None
+    values = [cert[name] for name in CERT_FIELDS]
+    with conn:
+        if cert_id is None:
+            return conn.execute(
+                "INSERT INTO certifications (title, issuer, date, url) VALUES (?, ?, ?, ?)",
+                values).lastrowid
+        conn.execute(
+            "UPDATE certifications SET title = ?, issuer = ?, date = ?, url = ? WHERE id = ?",
+            [*values, cert_id])
+    return cert_id
+
+
+def delete_certification(conn, cert_id):
+    with conn:
+        conn.execute("DELETE FROM certifications WHERE id = ?", (cert_id,))
+
+
+# --- site text --------------------------------------------------------------
+
+SETTINGS = ("name", "descriptor", "story", "email")
+
+
+def get_settings(conn):
+    return {r["key"]: r["value"] for r in conn.execute("SELECT key, value FROM settings")}
+
+
+def save_settings(conn, data):
+    values = {key: (data.get(key) or "").replace("\r\n", "\n").strip() for key in SETTINGS}
+    check_settings(values)
+    with conn:
+        for key, value in values.items():
+            if value:
+                conn.execute("INSERT OR REPLACE INTO settings VALUES (?, ?)", (key, value))
+            else:
+                conn.execute("DELETE FROM settings WHERE key = ?", (key,))

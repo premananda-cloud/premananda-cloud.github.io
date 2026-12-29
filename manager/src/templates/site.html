@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Site text</h1>
+{% include "errors.html" %}
+<form method="post">
+  <input type="hidden" name="token" value="{{ token() }}">
+  <label for="name">Name</label>
+  <input id="name" name="name" value="{{ v.name }}">
+  <label for="descriptor">Short descriptor</label>
+  <input id="descriptor" name="descriptor" value="{{ v.descriptor }}" placeholder="Computer science student, heading into quantitative finance.">
+  <label for="story">Story <span class="quiet">(blank lines are kept)</span></label>
+  <textarea id="story" name="story" rows="8">{{ v.story }}</textarea>
+  <label for="email">Public email <span class="quiet">(anyone can read it on your site)</span></label>
+  <input id="email" name="email" type="email" value="{{ v.email }}">
+  <button class="main">Save</button>
+</form>
+{% endblock %}

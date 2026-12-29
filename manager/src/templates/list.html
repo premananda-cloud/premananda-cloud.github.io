@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Projects</h1>
+<p><a href="{{ url_for('new') }}">Add project</a></p>
 <ul class="list">
   {% for p in projects %}
   <li>

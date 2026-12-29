@@ -6,7 +6,7 @@ from pathlib import Path
 
 from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
 
-from . import db, preview
+from . import content, db, preview
 from . import publish as publisher
 from .validate import STATUSES, ValidationError
 
@@ -202,4 +202,5 @@ def create_app(database, root):
         page = render_template("publish.html", review=review, preview_url=url, error=error)
         return page, 400 if error else 200
 
+    content.register(app, database)
     return app

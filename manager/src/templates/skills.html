@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Skills</h1>
+<ul class="list">
+  {% for skill in skills %}
+  <li>
+    <span class="name">
+      <a href="{{ url_for('skills', skill_id=skill.id) }}">{{ skill.name }}</a>
+      <span class="quiet">{{ skill.group or 'Other' }} · used in {{ skill.projects|length }}{% if skill.featured %} · main skill{% endif %}</span>
+    </span>
+    {% for direction, sign, disabled in [('up', '↑', loop.first), ('down', '↓', loop.last)] %}
+    <form class="inline" method="post" action="{{ url_for('move_skill', skill_id=skill.id) }}">
+      <input type="hidden" name="token" value="{{ token() }}">
+      <button name="direction" value="{{ direction }}" aria-label="Move {{ skill.name }} {{ direction }}" {{ 'disabled' if disabled }}>{{ sign }}</button>
+    </form>
+    {% endfor %}
+    <a href="{{ url_for('delete_skill', skill_id=skill.id) }}">Delete</a>
+  </li>
+  {% else %}
+  <li>No skills yet.</li>
+  {% endfor %}
+</ul>
+
+<h2>{{ 'Edit skill' if skill_id else 'Add skill' }}</h2>
+{% include "errors.html" %}
+<form method="post">
+  <input type="hidden" name="token" value="{{ token() }}">
+  <label for="name">Name</label>
+  <input id="name" name="name" value="{{ s.name }}" required>
+  <label for="group">Group</label>
+  <input id="group" name="group" value="{{ s.group }}" placeholder="Languages, Quantitative, Systems">
+  <label class="check"><input type="checkbox" name="featured" {{ 'checked' if s.featured }}> Main skill (shown on the home page)</label>
+  <fieldset>
+    <legend>Projects that show this skill</legend>
+    {% for p in projects %}
+    <label class="check"><input type="checkbox" name="projects" value="{{ p.slug }}" {{ 'checked' if p.slug in (s.projects or []) }}> {{ p.title }}</label>
+    {% endfor %}
+  </fieldset>
+  <button class="main">Save</button>
+  {% if skill_id %}<a href="{{ url_for('skills') }}">Cancel</a>{% endif %}
+</form>
+{% endblock %}

@@ -54,3 +54,32 @@ def check_project(p):
 
     if errors:
         raise ValidationError(errors)
+
+
+def _web_url(value):
+    url = urlparse(value)
+    return url.scheme in ("http", "https") and bool(url.netloc)
+
+
+def check_skill(skill):
+    if not (skill.get("name") or "").strip():
+        raise ValidationError(["name is required"])
+    if "," in skill["name"]:
+        raise ValidationError(["a skill name cannot contain a comma"])
+
+
+def check_certification(cert):
+    errors = []
+    if not (cert.get("title") or "").strip():
+        errors.append("title is required")
+    _date(cert.get("date"), "date", errors)
+    if cert.get("url") and not _web_url(cert["url"]):
+        errors.append(f"link address is not a web URL: {cert['url']!r}")
+    if errors:
+        raise ValidationError(errors)
+
+
+def check_settings(settings):
+    email = settings.get("email", "")
+    if email and not re.fullmatch(r"[^@\s?&]+@[^@\s?&]+\.[^@\s?&]+", email):
+        raise ValidationError(["email does not look like an address"])
