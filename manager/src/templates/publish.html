@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Preview and publish</h1>
+{% if error %}<p class="errors" role="alert" style="white-space: pre-wrap">{{ error }}</p>{% endif %}
+
+<form method="post">
+  <input type="hidden" name="token" value="{{ token() }}">
+  <button name="action" value="review">Build and preview</button>
+</form>
+
+{% if review %}
+<p><a href="{{ preview_url }}" target="_blank" rel="noopener">Open the preview</a></p>
+<p>Branch: <strong>{{ review.branch }}</strong>{% if review.branch == 'main' %} (this is your live site){% endif %}</p>
+
+{% if review.files %}
+<h2>Files to be published</h2>
+<ul>
+  {% for state, name in review.files %}
+  <li><code>{{ name }}</code> <span class="quiet">{{ 'removed' if state == 'D' else 'new' if state in ('??', 'A') else 'changed' }}</span></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% if review.unpushed %}
+<h2>Commits waiting to be pushed</h2>
+<ul>{% for line in review.unpushed %}<li><code>{{ line }}</code></li>{% endfor %}</ul>
+{% endif %}
+
+{% if review.files or review.unpushed %}
+<form method="post">
+  <input type="hidden" name="token" value="{{ token() }}">
+  <input type="hidden" name="fingerprint" value="{{ review.fingerprint }}">
+  <input type="hidden" name="action" value="publish">
+  <label for="message">Commit message</label>
+  <input id="message" name="message" value="Update portfolio">
+  <label class="check"><input type="checkbox" name="confirm" value="yes" required> I checked the preview and the list</label>
+  <button class="main">Publish</button>
+</form>
+{% else %}
+<p>Nothing has changed since the last publish.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

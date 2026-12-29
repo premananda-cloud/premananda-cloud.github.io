@@ -6,7 +6,8 @@ from pathlib import Path
 
 from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
 
-from . import db
+from . import db, preview
+from . import publish as publisher
 from .validate import STATUSES, ValidationError
 
 LOCAL_HOSTS = ("127.0.0.1", "localhost")
@@ -52,7 +53,13 @@ def create_app(database, root):
     root = Path(root)
     app = Flask(__name__)
     app.secret_key = secrets.token_hex(32)
-    app.config.update(SESSION_COOKIE_SAMESITE="Strict")
+    app.config.update(SESSION_COOKIE_SAMESITE="Strict", PREVIEW_PORT=preview.PORT)
+    servers = {}
+
+    def preview_url():
+        if "preview" not in servers:
+            servers["preview"] = preview.start(root / "site", app.config["PREVIEW_PORT"])
+        return f"http://127.0.0.1:{servers['preview'].server_port}/"
 
     def css_path(slug):
         return root / "static" / "css" / "projects" / f"{slug}.css"
@@ -170,5 +177,29 @@ def create_app(database, root):
             path.write_text(f"/* Styles for the {slug} page only. */\n", encoding="utf-8")
         flash(f"Custom CSS file: {path.relative_to(root)}")
         return redirect(url_for("edit", slug=slug))
+
+    @app.route("/publish", methods=["GET", "POST"])
+    def publish():
+        review, url, error = None, None, None
+        if request.method == "POST":
+            action = request.form.get("action")
+            try:
+                if action == "review":
+                    review = publisher.prepare(database, root)
+                    url = preview_url()
+                elif action == "publish" and request.form.get("confirm") == "yes":
+                    branch = publisher.publish(
+                        root, request.form.get("message", ""),
+                        request.form.get("fingerprint", ""))
+                    flash(f"Pushed to {branch}." + (
+                        " The live site updates in a minute or two." if branch == "main"
+                        else " The live site only changes from main."))
+                    return redirect(url_for("publish"))
+                else:
+                    abort(400)
+            except (publisher.PublishError, OSError) as problem:
+                error = str(problem)
+        page = render_template("publish.html", review=review, preview_url=url, error=error)
+        return page, 400 if error else 200
 
     return app

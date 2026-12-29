@@ -25,7 +25,7 @@
 <body>
   <header>
     <a href="/"><strong>Portfolio manager</strong></a>
-    <a href="/projects/new">Add project</a>
+    <span><a href="/projects/new">Add project</a> &nbsp; <a href="/publish">Preview and publish</a></span>
   </header>
   {% for message in get_flashed_messages() %}<p class="message" role="status">{{ message }}</p>{% endfor %}
   {% block content %}{% endblock %}
