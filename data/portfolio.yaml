@@ -213,18 +213,3 @@ projects:
   - label: BetaDecaySimulation
     url: https://github.com/premananda-cloud/BetaDecaySimulation
   skills: []
-- slug: testproject
-  title: testproject
-  summary: test project
-  body: ''
-  area: ''
-  role: everyrhing
-  status: ongoing
-  start: '1222-12-22'
-  end: null
-  featured: false
-  has_page: false
-  visible: true
-  sort_order: 12
-  links: []
-  skills: []
